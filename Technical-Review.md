@@ -2,7 +2,7 @@
 
 #### TreeDelta::Intermediate class break up
 
-I propose the splitting TreeDelta::Intermediate class into multiple classes. For example each command can be separate class like `Command::Attach`. Each of the new object will have common interface - `build()` method that will actually execute the command on the nodes. The object will be initialized with moves that have to be performed. Common private method helpers can be extracted to a module - `MoveHelpers`.
+Splitting TreeDelta::Intermediate class into multiple classes is necessary because of the current size and the fact that the class does too much. For example each command can be separate class like `Command::Attach`. Each of the new object will have common interface - `build()` method that will actually execute the command on the nodes. The object will be initialized with moves that have to be performed. Common private method helpers can be extracted to a module - `MoveHelpers`.
 
 ```
 class TreeDelta::Intermediate
