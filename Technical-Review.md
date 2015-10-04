@@ -156,7 +156,7 @@ end
 Improve style of the specs. The most important rule in writing tests is that
 they have to be clear and easy to read. Declarative style is also recommended.
 Good way of accomplishing this is the usage of `let` blocks
-* old
+* old code
 ```
 expect(operations.to_a).to eq [
   TreeDelta::Operation.new(
@@ -171,7 +171,7 @@ expect(operations.to_a).to eq [
   )
 ]
 ```
-* new
+* new code
 ```
   let(:ascii_operations) {  
      [
@@ -195,13 +195,13 @@ expect(operations.to_a).to eq [
 Checking if object is null can be tedious when calling a method can be ugly and
 tedious. Maybe monad is a good way to avoid that:
 
-* old
+* old code
 ```
 def parent_identity(node)
   node && node.parent ? node.parent.identity : nil
 end
 ```
-* new
+* new code
 ```
 def parent_identity(node)
   Maybe(Maybe(node).parent).identity
